@@ -1,7 +1,7 @@
 import type { AuthSession } from "@/features/auth/types/auth.types";
 import { readStoredValue, storageKeys } from "@/utils/storage";
 
-const defaultApiUrl = "http://localhost:3000";
+const defaultApiUrl = "http://localhost:3003";
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? defaultApiUrl;
 
