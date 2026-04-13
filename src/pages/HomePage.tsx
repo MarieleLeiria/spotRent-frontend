@@ -18,15 +18,6 @@ export function HomePage() {
           Estrutura inicial organizada por domínio para evoluir sem acoplamento
           entre telas, serviços e estado global.
         </p>
-
-        <div className="page__actions">
-          <Link className="primary-button" to={routePaths.login}>
-            Acessar conta
-          </Link>
-          <Link className="secondary-button" to={routePaths.favorites}>
-            Ver favoritos
-          </Link>
-        </div>
       </div>
 
       <div className="app-shell__card page__panel">
