@@ -1,19 +1,26 @@
 export type Place = {
   id: string;
-  name: string;
-  city: string;
   description: string;
-  pricePerNight: number;
-  coverImageUrl: string;
-  category?: string;
-  isFavorite?: boolean;
+  images: Image[];
+  price: number;
+  title: string;
+  whatsappLink: string;
+  capacity: number;
+  city: string;
+  category: string;
 };
 
 export type PlaceFormValues = {
-  name: string;
-  city: string;
   description: string;
-  pricePerNight: number;
-  coverImageUrl: string;
+  title: string;
+  whatsappLink: string;
+  capacity: number;
+  city: string;
   category: string;
+};
+
+export type Image = {
+  id: string;
+  url: string;
+  localId: string;
 };

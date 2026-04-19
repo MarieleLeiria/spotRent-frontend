@@ -6,29 +6,29 @@ import type {
 
 export const placesService = {
   listPlaces() {
-    return apiRequest<Place[]>("/places");
+    return apiRequest<Place[]>("/locals");
   },
 
   getPlaceById(placeId: string) {
-    return apiRequest<Place>(`/places/${placeId}`);
+    return apiRequest<Place>(`/locals/${placeId}`);
   },
 
   createPlace(payload: PlaceFormValues) {
-    return apiRequest<Place>("/places", {
+    return apiRequest<Place>("/locals", {
       method: "POST",
       body: JSON.stringify(payload),
     });
   },
 
   updatePlace(placeId: string, payload: PlaceFormValues) {
-    return apiRequest<Place>(`/places/${placeId}`, {
+    return apiRequest<Place>(`/locals/${placeId}`, {
       method: "PUT",
       body: JSON.stringify(payload),
     });
   },
 
   deletePlace(placeId: string) {
-    return apiRequest<void>(`/places/${placeId}`, {
+    return apiRequest<void>(`/locals/${placeId}`, {
       method: "DELETE",
     });
   },

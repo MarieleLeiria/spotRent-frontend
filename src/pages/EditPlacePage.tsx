@@ -12,7 +12,7 @@ export function EditPlacePage() {
         name: existingPlace.name,
         city: existingPlace.city,
         description: existingPlace.description,
-        pricePerNight: existingPlace.pricePerNight,
+        capacity: existingPlace.capacity,
         coverImageUrl: existingPlace.coverImageUrl,
         category: existingPlace.category ?? "General",
       }
@@ -20,7 +20,7 @@ export function EditPlacePage() {
         name: "",
         city: "",
         description: "",
-        pricePerNight: 0,
+        capacity: 0,
         coverImageUrl: "",
         category: "General",
       };

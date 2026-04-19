@@ -12,7 +12,7 @@ const defaultValues: PlaceFormValues = {
   name: "",
   city: "",
   description: "",
-  pricePerNight: 0,
+  capacity: 0,
   coverImageUrl: "",
   category: "General",
 };
@@ -84,14 +84,14 @@ export function PlaceForm({
       </div>
 
       <div className="field">
-        <label htmlFor="pricePerNight">Preço por noite</label>
+        <label htmlFor="capacity">Capacidade</label>
         <input
-          id="pricePerNight"
+          id="capacity"
           type="number"
           min="0"
-          value={values.pricePerNight}
+          value={values.capacity}
           onChange={(event) =>
-            updateField("pricePerNight", Number(event.target.value))
+            updateField("capacity", Number(event.target.value))
           }
           placeholder="0"
         />

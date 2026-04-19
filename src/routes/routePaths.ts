@@ -5,6 +5,7 @@ export const routePaths = {
   placeDetails: "/places/:placeId",
   createPlace: "/creator/places/new",
   editPlace: "/creator/places/:placeId/edit",
+  managePlace: "/creator/places",
 } as const;
 
 export function buildPlaceDetailsPath(placeId: string) {

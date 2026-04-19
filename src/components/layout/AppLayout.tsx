@@ -10,9 +10,6 @@ export function AppLayout() {
       <header className="topbar app-shell__card">
         <div className="brand">
           <span className="brand__name">SpotRent</span>
-          <span className="brand__tagline">
-            Gerenciamento de locais com foco em escala
-          </span>
         </div>
 
         <nav className="nav" aria-label="Primary">
@@ -25,24 +22,25 @@ export function AppLayout() {
           >
             Descobrir
           </NavLink>
-          <NavLink
-            to={routePaths.favorites}
-            className={({ isActive }) =>
-              `nav__link ${isActive ? "is-active" : ""}`
-            }
-          >
-            Favoritos
-          </NavLink>
           {isCreator ? (
             <NavLink
-              to={routePaths.createPlace}
+              to={routePaths.managePlace}
               className={({ isActive }) =>
                 `nav__link ${isActive ? "is-active" : ""}`
               }
             >
-              Criar local
+              Gerencie seu local
             </NavLink>
-          ) : null}
+          ) : (
+            <NavLink
+              to={routePaths.favorites}
+              className={({ isActive }) =>
+                `nav__link ${isActive ? "is-active" : ""}`
+              }
+            >
+              Favoritos
+            </NavLink>
+          )}
           {isAuthenticated ? (
             <button className="nav__button" onClick={logout} type="button">
               Sair{user ? ` · ${user.name}` : ""}

@@ -5,7 +5,7 @@ const emptyPlace: PlaceFormValues = {
   name: "",
   city: "",
   description: "",
-  pricePerNight: 0,
+  capacity: 0,
   coverImageUrl: "",
   category: "General",
 };

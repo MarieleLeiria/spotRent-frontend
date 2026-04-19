@@ -10,6 +10,7 @@ import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PlaceDetailsPage } from "@/pages/PlaceDetailsPage";
+import { ManagePlacePage } from "@/pages/ManagePlacePage";
 
 export function AppRouter() {
   return (
@@ -21,6 +22,10 @@ export function AppRouter() {
         </Route>
         <Route element={<PrivateRoute />}>
           <Route element={<RoleRoute allowedRoles={["creator"]} />}>
+            <Route
+              path={routePaths.managePlace}
+              element={<ManagePlacePage />}
+            />
             <Route
               path={routePaths.createPlace}
               element={<CreatePlacePage />}

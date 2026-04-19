@@ -1,30 +1,36 @@
 import { PlaceCard } from "@/features/places/components/PlaceCard";
-import { mockPlaces } from "@/features/places/mocks/places.mock";
 import { useFavorites } from "@/features/favorites/hooks/useFavorites";
+import { usePlaces } from "@/features/places/hooks/usePlaces";
 
 export function FavoritesPage() {
-  const { isFavorite, toggleFavorite } = useFavorites(["2"]);
-  const favoritePlaces = mockPlaces.filter((place) => isFavorite(place.id));
+  const { places, isLoading: placesLoading } = usePlaces();
+  const {
+    favoriteIds,
+    toggleFavorite,
+    isLoading: favoritesLoading,
+  } = useFavorites();
+
+  const isLoading = placesLoading || favoritesLoading;
+  const favoritePlaces = places.filter((place) =>
+    favoriteIds.includes(place.id),
+  );
 
   return (
     <section className="page">
       <div className="page__hero app-shell__card">
-        <p className="eyebrow">Favoritos</p>
-        <h1 className="page__title">Locais salvos para retorno rápido.</h1>
-        <p className="page__description">
-          O estado de favoritos fica isolado no domínio correspondente, pronto
-          para sincronizar com API, cache e persistência futura.
-        </p>
+        <h2 className="page__title">Favoritos</h2>
       </div>
 
-      <div className="app-shell__card page__panel">
-        {favoritePlaces.length > 0 ? (
+      <div className="page__panel">
+        {isLoading ? (
+          <p>Carregando favoritos...</p>
+        ) : favoritePlaces.length > 0 ? (
           <div className="grid">
             {favoritePlaces.map((place) => (
               <PlaceCard
                 key={place.id}
                 place={place}
-                isFavorite={isFavorite(place.id)}
+                isFavorite={favoriteIds.includes(place.id)}
                 onToggleFavorite={toggleFavorite}
               />
             ))}

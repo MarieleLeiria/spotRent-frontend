@@ -13,6 +13,7 @@ export function usePlaces() {
 
     try {
       const response = await placesService.listPlaces();
+      console.log("Locais carregados:", response);
       setPlaces(response);
     } catch (error) {
       setErrorMessage(
